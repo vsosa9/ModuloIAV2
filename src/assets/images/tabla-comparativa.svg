@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 342" font-family="Nunito, system-ui, sans-serif">
+  <rect x="1" y="1" width="678" height="340" rx="22" fill="#ffffff" stroke="#e9e6f2" stroke-width="2"></rect>
+  <text x="24" y="40" font-size="16" font-weight="800" fill="#1e1b2e">Tabla comparativa · misma pregunta</text>
+  <line x1="0" y1="58" x2="680" y2="58" stroke="#f0edf7" stroke-width="2"></line>
+
+  
+  <rect x="290" y="70" width="32" height="32" rx="9" fill="#10A37F"></rect>
+  <g fill="#fff"><circle cx="300" cy="86" r="2.2"></circle><circle cx="306" cy="86" r="2.2"></circle><circle cx="312" cy="86" r="2.2"></circle></g>
+  <text x="306" y="120" font-size="12.5" font-weight="800" fill="#3a3550" text-anchor="middle">ChatGPT</text>
+  
+  <defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285F4"></stop><stop offset="1" stop-color="#9B72F2"></stop></linearGradient></defs>
+  <rect x="422" y="70" width="32" height="32" rx="9" fill="url(#tg)"></rect>
+  <path d="M438 74c.9 5.1 2.3 6.5 7.4 7.4-5.1.9-6.5 2.3-7.4 7.4-.9-5.1-2.3-6.5-7.4-7.4 5.1-.9 6.5-2.3 7.4-7.4z" fill="#fff"></path>
+  <text x="438" y="120" font-size="12.5" font-weight="800" fill="#3a3550" text-anchor="middle">Gemini</text>
+  
+  <rect x="554" y="70" width="32" height="32" rx="9" fill="#20808D"></rect>
+  <g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M570 78v16"></path><path d="M570 80l-6-1.6v7c0 2.6 2.7 4.2 6 4.2"></path><path d="M570 80l6-1.6v7c0 2.6-2.7 4.2-6 4.2"></path></g>
+  <text x="570" y="120" font-size="12.5" font-weight="800" fill="#3a3550" text-anchor="middle">Perplexity</text>
+
+  <line x1="24" y1="138" x2="656" y2="138" stroke="#f0edf7" stroke-width="2"></line>
+
+  
+  <text x="24" y="176" font-size="14.5" font-weight="700" fill="#1e1b2e">¿Cita fuentes?</text>
+  <text x="306" y="178" font-size="18" font-weight="800" fill="#c0392b" text-anchor="middle">✗</text>
+  <text x="438" y="178" font-size="18" font-weight="800" fill="#16a34a" text-anchor="middle">✓</text>
+  <text x="570" y="178" font-size="18" font-weight="800" fill="#16a34a" text-anchor="middle">✓</text>
+  <line x1="24" y1="198" x2="656" y2="198" stroke="#f6f4fb" stroke-width="2"></line>
+
+  
+  <text x="24" y="234" font-size="14.5" font-weight="700" fill="#1e1b2e">¿Toma postura?</text>
+  <text x="306" y="236" font-size="13" font-weight="700" fill="#6b667e" text-anchor="middle">Neutral</text>
+  <text x="438" y="236" font-size="13" font-weight="800" fill="#7c3aed" text-anchor="middle">Da postura</text>
+  <text x="570" y="236" font-size="13" font-weight="700" fill="#6b667e" text-anchor="middle">Neutral</text>
+  <line x1="24" y1="256" x2="656" y2="256" stroke="#f6f4fb" stroke-width="2"></line>
+
+  
+  <text x="24" y="292" font-size="14.5" font-weight="700" fill="#1e1b2e">¿Cuánto confías? (1–5)</text>
+  <g><circle cx="282" cy="288" r="4" fill="#f59e0b"></circle><circle cx="296" cy="288" r="4" fill="#f59e0b"></circle><circle cx="310" cy="288" r="4" fill="#f59e0b"></circle><circle cx="324" cy="288" r="4" fill="#e6e2f0"></circle><circle cx="338" cy="288" r="4" fill="#e6e2f0"></circle></g>
+  <g><circle cx="414" cy="288" r="4" fill="#f59e0b"></circle><circle cx="428" cy="288" r="4" fill="#f59e0b"></circle><circle cx="442" cy="288" r="4" fill="#f59e0b"></circle><circle cx="456" cy="288" r="4" fill="#f59e0b"></circle><circle cx="470" cy="288" r="4" fill="#e6e2f0"></circle></g>
+  <g><circle cx="546" cy="288" r="4" fill="#f59e0b"></circle><circle cx="560" cy="288" r="4" fill="#f59e0b"></circle><circle cx="574" cy="288" r="4" fill="#f59e0b"></circle><circle cx="588" cy="288" r="4" fill="#f59e0b"></circle><circle cx="602" cy="288" r="4" fill="#e6e2f0"></circle></g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="Nunito, system-ui, sans-serif">
+  <rect x="1" y="1" width="678" height="298" rx="22" fill="#fffdf6" stroke="#efe7cf" stroke-width="2"></rect>
+  
+  <line x1="66" y1="18" x2="66" y2="282" stroke="#f2b8b0" stroke-width="2"></line>
+  <text x="88" y="44" font-size="16" font-weight="800" fill="#1e1b2e">Mis notas del podcast</text>
+  <line x1="88" y1="58" x2="640" y2="58" stroke="#efe7cf" stroke-width="1.5"></line>
+
+  <circle cx="96" cy="94" r="5" fill="#16a34a"></circle>
+  <text x="112" y="99" font-size="14.5" font-weight="700" fill="#1e1b2e">Destacó: la IA ya redacta informes de rutina</text>
+  <circle cx="96" cy="130" r="5" fill="#16a34a"></circle>
+  <text x="112" y="135" font-size="14.5" font-weight="700" fill="#1e1b2e">Destacó: más demanda de pensamiento crítico</text>
+  <circle cx="96" cy="166" r="5" fill="#e57b43"></circle>
+  <text x="112" y="171" font-size="14.5" font-weight="700" fill="#1e1b2e">Omitió: cómo empezar a estudiarla hoy</text>
+  <circle cx="96" cy="202" r="5" fill="#7c3aed"></circle>
+  <text x="112" y="207" font-size="14.5" font-weight="700" fill="#1e1b2e">Dato sorpresa: el rol cambió en solo 2 años</text>
+
+  <rect x="88" y="234" width="250" height="34" rx="17" fill="#eef6f4"></rect>
+  <text x="106" y="256" font-size="12.5" font-weight="800" fill="#0d9488">Siguiente: pregúntale al chat →</text>
+</svg>

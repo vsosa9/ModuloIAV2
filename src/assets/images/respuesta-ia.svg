@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="Nunito, system-ui, sans-serif">
+  <rect x="1" y="1" width="678" height="298" rx="22" fill="#ffffff" stroke="#e9e6f2" stroke-width="2"></rect>
+  
+  <rect x="24" y="22" width="30" height="30" rx="8" fill="#10A37F"></rect>
+  <g fill="#fff"><circle cx="33" cy="37" r="2.2"></circle><circle cx="39" cy="37" r="2.2"></circle><circle cx="45" cy="37" r="2.2"></circle></g>
+  <text x="64" y="42" font-size="15" font-weight="800" fill="#1e1b2e">Respuesta de ChatGPT</text>
+  <line x1="0" y1="62" x2="680" y2="62" stroke="#f0edf7" stroke-width="2"></line>
+  
+  <rect x="248" y="78" width="408" height="40" rx="14" fill="#7c3aed"></rect>
+  <text x="270" y="103" font-size="14" font-weight="700" fill="#ffffff">¿Estudiar de noche o de día?</text>
+  
+  <line x1="24" y1="146" x2="620" y2="146" stroke="#e9e6f2" stroke-width="6" stroke-linecap="round"></line>
+  <line x1="24" y1="166" x2="560" y2="166" stroke="#e9e6f2" stroke-width="6" stroke-linecap="round"></line>
+  <line x1="24" y1="186" x2="600" y2="186" stroke="#e9e6f2" stroke-width="6" stroke-linecap="round"></line>
+  <line x1="24" y1="206" x2="520" y2="206" stroke="#e9e6f2" stroke-width="6" stroke-linecap="round"></line>
+  
+  <rect x="24" y="234" width="118" height="30" rx="15" fill="#eef6f4"></rect>
+  <text x="40" y="254" font-size="12.5" font-weight="800" fill="#0d9488">Da postura</text>
+  <rect x="152" y="234" width="150" height="30" rx="15" fill="#fff3ea"></rect>
+  <text x="168" y="254" font-size="12.5" font-weight="800" fill="#b45309">Sin citar fuentes</text>
+</svg>

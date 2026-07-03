@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 372" font-family="Nunito, system-ui, sans-serif">
+  <rect x="1" y="1" width="678" height="370" rx="22" fill="#ffffff" stroke="#e9e6f2" stroke-width="2"></rect>
+  
+  <rect x="24" y="22" width="30" height="30" rx="8" fill="#1A73E8"></rect>
+  <rect x="30" y="27" width="14" height="20" rx="2" fill="#fff"></rect>
+  <path d="M46 40l1 2.4 2.4 1-2.4 1L46 47l-1-2.4-2.4-1 2.4-1z" fill="#FBBC04"></path>
+  <text x="64" y="42" font-size="16" font-weight="800" fill="#1e1b2e">NotebookLM</text>
+  <line x1="0" y1="66" x2="680" y2="66" stroke="#f0edf7" stroke-width="2"></line>
+
+  
+  <text x="24" y="96" font-size="12.5" font-weight="800" fill="#6b667e" letter-spacing="0.04em">FUENTES (3)</text>
+  
+  <rect x="24" y="108" width="248" height="44" rx="10" fill="#f6f4fb"></rect>
+  <rect x="36" y="120" width="20" height="20" rx="4" fill="#7c3aed"></rect>
+  <g stroke="#fff" stroke-width="1.6"><line x1="40" y1="126" x2="52" y2="126"></line><line x1="40" y1="130" x2="52" y2="130"></line><line x1="40" y1="134" x2="48" y2="134"></line></g>
+  <text x="66" y="135" font-size="13" font-weight="700" fill="#1e1b2e">Artículo: la IA en la medicina</text>
+  
+  <rect x="24" y="160" width="248" height="44" rx="10" fill="#f6f4fb"></rect>
+  <rect x="36" y="172" width="20" height="20" rx="5" fill="#FF0000"></rect>
+  <path d="M43 176v8l6-4z" fill="#fff"></path>
+  <text x="66" y="187" font-size="13" font-weight="700" fill="#1e1b2e">Video: el futuro del empleo</text>
+  
+  <rect x="24" y="212" width="248" height="44" rx="10" fill="#f6f4fb"></rect>
+  <rect x="36" y="224" width="20" height="20" rx="4" fill="#E53935"></rect>
+  <text x="46" y="238" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">PDF</text>
+  <text x="66" y="239" font-size="13" font-weight="700" fill="#1e1b2e">Informe sobre automatización</text>
+
+  
+  <rect x="290" y="96" width="366" height="196" rx="16" fill="#eef4ff" stroke="#d6e4ff" stroke-width="1.5"></rect>
+  <text x="312" y="128" font-size="14" font-weight="800" fill="#1A73E8">Audio Overview</text>
+  <text x="312" y="150" font-size="12.5" fill="#5a6b8c">Resumen en podcast generado por IA</text>
+  <circle cx="336" cy="200" r="26" fill="#1A73E8"></circle>
+  <path d="M329 188v24l20-12z" fill="#fff"></path>
+  <g stroke="#9db8e8" stroke-width="3" stroke-linecap="round">
+    <line x1="378" y1="196" x2="378" y2="204"></line><line x1="388" y1="190" x2="388" y2="210"></line><line x1="398" y1="185" x2="398" y2="215"></line><line x1="408" y1="192" x2="408" y2="208"></line><line x1="418" y1="187" x2="418" y2="213"></line><line x1="428" y1="194" x2="428" y2="206"></line><line x1="438" y1="189" x2="438" y2="211"></line><line x1="448" y1="196" x2="448" y2="204"></line><line x1="458" y1="191" x2="458" y2="209"></line><line x1="468" y1="195" x2="468" y2="205"></line>
+  </g>
+  <text x="312" y="268" font-size="12.5" font-weight="700" fill="#5a6b8c">12:30 · 2 locutores IA conversando</text>
+  
+  <rect x="290" y="304" width="366" height="44" rx="12" fill="#f6f4fb" stroke="#e9e6f2" stroke-width="1.5"></rect>
+  <text x="308" y="331" font-size="13" fill="#a49fb5">Pregúntale algo a tus fuentes…</text>
+  <circle cx="636" cy="326" r="15" fill="#1A73E8"></circle>
+  <path d="M630 326h11m0 0-4-4m4 4-4 4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
