@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <style>
+    body { margin: 0; background: #f6f4fb; }
+  </style>
+</helmet>
+
+<div style="font-family: 'Nunito', system-ui, sans-serif; color: #1e1b2e; max-width: 1060px; margin: 0 auto; padding: 26px 24px 48px; min-height: 100vh; box-sizing: border-box;">
+
+  <sc-if value="{{ inicioActiva }}" hint-placeholder-val="{{ true }}">
+    <div>
+      <header style="margin-bottom: 18px;">
+        <p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #7c3aed;">Crack The Code · Módulo de IA</p>
+        <h1 style="margin: 0 0 8px; font-size: 34px; font-weight: 800; line-height: 1.1;">Elige tu ruta y empieza a explorar</h1>
+        <p style="margin: 0; color: #6b667e; font-size: 15px; line-height: 1.5; max-width: 56ch;">Cada actividad se hace sola y te deja un mini-producto que puedes seguir usando.</p>
+      </header>
+
+      <div role="tablist" style="display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 18px;">
+        <sc-for list="{{ rutasVM }}" as="ruta" hint-placeholder-count="3">
+          <button onClick="{{ ruta.onClick }}" disabled="{{ ruta.deshabilitada }}" title="{{ ruta.titulo }}" style="{{ ruta.style }}">
+            <span aria-hidden="true" style="font-size: 17px;">{{ ruta.emoji }}</span>
+            <span>{{ ruta.nombre }}</span>
+            <sc-if value="{{ ruta.badge }}" hint-placeholder-val="{{ false }}">
+              <span style="font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; background: #f59e0b; color: #4a2c00; padding: 2px 7px; border-radius: 999px;">Próximamente</span>
+            </sc-if>
+          </button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ hayActividades }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <div style="background: #fff; border: 1px solid #e9e6f2; border-radius: 16px; padding: 14px 16px; margin-bottom: 18px; box-shadow: 0 6px 24px rgba(59,30,110,0.08);">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px;">
+              <span style="font-weight: 800; font-size: 15px;">Tu progreso · {{ rutaNombre }}</span>
+              <span style="font-size: 13px; font-weight: 700; color: #0d9488;">{{ progresoTexto }}</span>
+            </div>
+            <div style="height: 10px; border-radius: 999px; background: #f3f0fb; overflow: hidden;">
+              <div style="{{ progresoRellenoStyle }}"></div>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
+            <sc-for list="{{ tarjetasVM }}" as="act" hint-placeholder-count="5">
+              <button onClick="{{ act.onClick }}" style="{{ act.style }}">
+                <div style="display: flex; justify-content: space-between; align-items: center; min-height: 34px;">
+                  <span aria-hidden="true" style="font-size: 32px;">{{ act.emoji }}</span>
+                  <sc-if value="{{ act.completa }}" hint-placeholder-val="{{ false }}">
+                    <span style="display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: #16a34a; color: #fff; font-weight: 900; font-size: 15px;">✓</span>
+                  </sc-if>
+                </div>
+                <span style="{{ act.dimStyle }}">{{ act.dimLabel }}</span>
+                <h3 style="margin: 0; font-size: 20px; font-weight: 800; line-height: 1.2;">{{ act.titulo }}</h3>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px;">
+                  <div style="display: flex; gap: 6px;">
+                    <sc-for list="{{ act.logos }}" as="logo" hint-placeholder-count="2">
+                      <img src="{{ logo.logo }}" alt="{{ logo.nombre }}" width="30" height="30" style="display: block; border-radius: 8px;" />
+                    </sc-for>
+                  </div>
+                  <span style="font-size: 12px; font-weight: 700; color: #6b667e; white-space: nowrap;">⏱ {{ act.tiempo }}</span>
+                </div>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ noHayActividades }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align: center; padding: 48px 20px; border: 2px dashed #e9e6f2; border-radius: 16px; background: #fff;">
+          <span aria-hidden="true" style="font-size: 46px;">{{ rutaEmoji }}</span>
+          <h2 style="margin: 12px 0 6px; font-size: 22px; font-weight: 800;">Ruta {{ rutaNombre }} · Próximamente</h2>
+          <p style="margin: 0 auto 18px; max-width: 44ch; color: #6b667e; line-height: 1.5;">Disponible en una próxima fase. Mientras tanto, completa la ruta Explorador.</p>
+          <button onClick="{{ irAExplorador }}" style="display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border: none; border-radius: 999px; background: #0d9488; color: #fff; font-weight: 800; font-size: 16px; cursor: pointer; font-family: inherit;">Ir a Explorador</button>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ vistaActiva }}" hint-placeholder-val="{{ false }}">
+    <article style="max-width: 820px; margin: 0 auto;">
+      <button onClick="{{ onVolver }}" style="border: none; background: none; color: #7c3aed; font-weight: 800; font-size: 15px; padding: 4px 0; margin-bottom: 12px; cursor: pointer; font-family: inherit;">← Volver</button>
+
+      <div style="display: flex; align-items: flex-start; gap: 14px; flex-wrap: wrap;">
+        <span aria-hidden="true" style="font-size: 44px; line-height: 1;">{{ actEmoji }}</span>
+        <div style="flex: 1; min-width: 60%;">
+          <span style="{{ actDimStyle }}">{{ actDimLabel }} · {{ actTiempo }}</span>
+          <h1 style="margin: 2px 0 0; font-size: 30px; font-weight: 800; line-height: 1.1;">{{ actTitulo }}</h1>
+        </div>
+        <sc-if value="{{ actCompleta }}" hint-placeholder-val="{{ false }}">
+          <span style="align-self: center; font-size: 13px; font-weight: 800; color: #16a34a; background: #e7f7ee; padding: 6px 12px; border-radius: 999px;">Completada ✓</span>
+        </sc-if>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 6px;">
+        <sc-for list="{{ plataformasVM }}" as="p" hint-placeholder-count="2">
+          <a href="{{ p.url }}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: #ffffff; border: 1.5px solid #e9e6f2; border-radius: 999px; padding: 6px 14px 6px 6px;">
+            <img src="{{ p.logo }}" alt="" width="30" height="30" style="display: block; border-radius: 8px;" />
+            <span style="font-size: 13.5px; font-weight: 800; color: #1e1b2e; white-space: nowrap;">Ir a {{ p.nombre }}</span>
+            <span aria-hidden="true" style="font-size: 13px; font-weight: 800; color: #7c3aed;">↗</span>
+          </a>
+        </sc-for>
+      </div>
+
+      <p style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 8px 0 4px; font-size: 14.5px; line-height: 1.5; color: #6b667e;">
+        <span style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; color: #7c3aed; white-space: nowrap;">🎯 Meta</span>
+        <span>{{ actObjetivo }}</span>
+      </p>
+
+      <blockquote style="{{ detonanteStyle }}">
+        <span aria-hidden="true" style="font-size: 22px;">💡</span>
+        <span>{{ actDetonante }}</span>
+      </blockquote>
+
+      <div style="margin: 0 0 24px; border: 1.5px dashed #0d9488; background: #f0faf9; border-radius: 16px; padding: 16px 18px;">
+        <div style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; color: #0b7d73; margin-bottom: 8px;">
+          <span aria-hidden="true" style="color: #0d9488; line-height: 1.4;">✦</span>
+          <span>{{ ejemploTitulo }}</span>
+        </div>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #1e1b2e; font-style: italic;">{{ ejemploTexto }}</p>
+      </div>
+
+      <section style="margin-bottom: 24px;">
+        <h2 style="margin: 0 0 10px; font-size: 18px; font-weight: 800;">Pasos</h2>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <sc-for list="{{ pasosVM }}" as="paso" hint-placeholder-count="4">
+            <label onClick="{{ paso.onToggle }}" style="{{ paso.style }}">
+              <span style="{{ paso.numStyle }}">{{ paso.num }}</span>
+              <span style="display: flex; flex-direction: column; gap: 12px; flex: 1; padding-top: 3px;">
+                <span style="{{ paso.textStyle }}">{{ paso.texto }}</span>
+                <sc-if value="{{ paso.hasImg }}" hint-placeholder-val="{{ false }}">
+                  <img src="{{ paso.img }}" alt="Ejemplo referencial del paso" style="display: block; width: 100%; max-width: 460px; height: auto; border-radius: 12px; border: 1px solid #e9e6f2;" />
+                </sc-if>
+              </span>
+            </label>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="margin-bottom: 24px;">
+        <h2 style="margin: 0 0 6px; font-size: 18px; font-weight: 800;">Mi mini-producto</h2>
+        <p style="margin: 0 0 12px; color: #6b667e; font-size: 14px; line-height: 1.45;">{{ actMiniProducto }}</p>
+        <textarea value="{{ reflexionValor }}" onChange="{{ onReflexion }}" placeholder="Escribe aquí tu reflexión, respuestas, enlaces o notas…" rows="5" style="width: 100%; box-sizing: border-box; border: 1px solid #e9e6f2; border-radius: 10px; padding: 14px; font-family: inherit; font-size: 15px; line-height: 1.5; color: #1e1b2e; background: #fff; resize: vertical; min-height: 110px;"></textarea>
+      </section>
+
+      <section style="margin-bottom: 24px;">
+        <h2 style="margin: 0 0 10px; font-size: 18px; font-weight: 800;">Autoevaluación</h2>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <sc-for list="{{ checklistVM }}" as="c" hint-placeholder-count="4">
+            <label onClick="{{ c.onToggle }}" style="{{ c.style }}">
+              <span style="{{ c.boxStyle }}">{{ c.mark }}</span>
+              <span style="font-size: 15px; line-height: 1.4;">{{ c.texto }}</span>
+            </label>
+          </sc-for>
+        </div>
+      </section>
+
+      <div style="border: 1px solid #e9e6f2; border-radius: 16px; background: #fff; overflow: hidden;">
+        <button onClick="{{ onTogglePlanB }}" style="width: 100%; display: flex; align-items: center; gap: 10px; padding: 14px 16px; border: none; background: #f3f0fb; font-weight: 800; font-size: 15px; color: #1e1b2e; cursor: pointer; font-family: inherit;">
+          <span aria-hidden="true">📴</span>
+          <span style="flex: 1; text-align: left;">Plan B sin internet</span>
+          <span style="color: #6b667e;">{{ planFlecha }}</span>
+        </button>
+        <sc-if value="{{ planAbierto }}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 0; padding: 14px 16px; font-size: 15px; line-height: 1.5; color: #6b667e;">{{ actPlanB }}</p>
+        </sc-if>
+      </div>
+    </article>
+  </sc-if>
+
+  <footer style="margin-top: 32px; padding-top: 18px; border-top: 1px solid #e9e6f2; text-align: center; font-size: 13px; color: #6b667e;">Crack The Code · Módulo de IA — Fase 1 · Ruta Explorador</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1060,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { ruta: 'explorador', activaId: null, prog: {}, planAbierto: false };
+
+  RUTAS = [
+    { id: 'explorador', nombre: 'Explorador', emoji: '🧭', descripcion: 'Descubre cómo la IA te lee, decide, crea y te acompaña.', disponible: true },
+    { id: 'creador', nombre: 'Creador', emoji: '🎨', descripcion: 'Produce con criterio: toma decisiones propias y crea outputs que puedes usar o publicar.', disponible: true },
+    { id: 'innovador', nombre: 'Innovador', emoji: '🚀', descripcion: 'Transforma tu entorno: propon soluciones reales, lidera y automatiza con impacto.', disponible: true },
+  ];
+
+  DIM = {
+    lenguaje: { label: 'IA y lenguaje', color: '#7c3aed' },
+    decisiones: { label: 'IA y decisiones', color: '#0d9488' },
+    creacion: { label: 'IA y creación', color: '#f59e0b' },
+    trabajo: { label: 'IA y trabajo', color: '#db2777' },
+    sociedad: { label: 'IA y sociedad', color: '#2563eb' },
+  };
+
+  PLATS = {
+    claude: { nombre: 'Claude', url: 'https://claude.ai', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#D97757"/><g stroke="#fff" stroke-width="5" stroke-linecap="round"><line x1="32" y1="14" x2="32" y2="50"/><line x1="14" y1="32" x2="50" y2="32"/><line x1="19.5" y1="19.5" x2="44.5" y2="44.5"/><line x1="44.5" y1="19.5" x2="19.5" y2="44.5"/></g></svg>' },
+    chatgpt: { nombre: 'ChatGPT', url: 'https://chatgpt.com', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#10A37F"/><path d="M20 18h24a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H31l-9 8v-8h-2a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z" fill="#fff"/><g fill="#10A37F"><circle cx="26" cy="29" r="2.6"/><circle cx="32" cy="29" r="2.6"/><circle cx="38" cy="29" r="2.6"/></g></svg>' },
+    gemini: { nombre: 'Gemini', url: 'https://gemini.google.com', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="gemgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285F4"/><stop offset="1" stop-color="#9B72F2"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#gemgrad)"/><path d="M32 14c1.6 9.2 4.2 11.8 13.4 13.4C36.2 29 33.6 31.6 32 40.8 30.4 31.6 27.8 29 18.6 27.4 27.8 25.8 30.4 23.2 32 14z" fill="#fff"/></svg>' },
+    perplexity: { nombre: 'Perplexity', url: 'https://www.perplexity.ai', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#20808D"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M32 19v26"/><path d="M32 22l-11-3v13c0 5 5 8 11 8"/><path d="M32 22l11-3v13c0 5-5 8-11 8"/></g></svg>' },
+    suno: { nombre: 'Suno', url: 'https://suno.com', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0B0B0B"/><g stroke="#fff" stroke-width="4" stroke-linecap="round"><line x1="22" y1="27" x2="22" y2="37"/><line x1="30" y1="20" x2="30" y2="44"/><line x1="38" y1="24" x2="38" y2="40"/><line x1="46" y1="29" x2="46" y2="35"/></g></svg>' },
+    canva: { nombre: 'Canva', url: 'https://www.canva.com', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="canvagrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00C4CC"/><stop offset="1" stop-color="#7D2AE8"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#canvagrad)"/><path d="M41 26a11 11 0 1 0 0 12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>' },
+    firefly: { nombre: 'Firefly', url: 'https://firefly.adobe.com', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="ffgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3366"/><stop offset="1" stop-color="#FF9933"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#ffgrad)"/><path d="M32 15l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#fff"/></svg>' },
+    notebooklm: { nombre: 'NotebookLM', url: 'https://notebooklm.google.com', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#1A73E8"/><rect x="21" y="17" width="21" height="29" rx="3" fill="#fff"/><g stroke="#1A73E8" stroke-width="2.6" stroke-linecap="round"><line x1="26" y1="24" x2="37" y2="24"/><line x1="26" y1="30" x2="37" y2="30"/><line x1="26" y1="36" x2="33" y2="36"/></g><path d="M44 39l1.6 3.9 3.9 1.6-3.9 1.6L44 50l-1.6-3.9L38.5 44.5l3.9-1.6z" fill="#FBBC04"/></svg>' },
+    googledocs: { nombre: 'Google Docs', url: 'https://docs.google.com', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#1A73E8"/><rect x="20" y="14" width="24" height="36" rx="3" fill="#fff"/><g stroke="#1A73E8" stroke-width="2.5" stroke-linecap="round"><line x1="26" y1="24" x2="38" y2="24"/><line x1="26" y1="30" x2="38" y2="30"/><line x1="26" y1="36" x2="34" y2="36"/></g></svg>' },
+    elevenlabs: { nombre: 'ElevenLabs', url: 'https://elevenlabs.io', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0B0B0B"/><rect x="24" y="20" width="6" height="24" rx="3" fill="#fff"/><rect x="34" y="20" width="6" height="24" rx="3" fill="#fff"/></svg>' },
+    capcut: { nombre: 'CapCut', url: 'https://www.capcut.com', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#111114"/><circle cx="32" cy="32" r="13" fill="none" stroke="#fff" stroke-width="4"/><path d="M29 25l11 7-11 7z" fill="#fff"/></svg>' },
+    make: { nombre: 'Make', url: 'https://www.make.com', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="mkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B01AFF"/><stop offset="1" stop-color="#6D00CC"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#mkg)"/><path d="M22 44V22l10 12 10-12v22" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>' },
+    googleforms: { nombre: 'Google Forms', url: 'https://forms.google.com', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#7248B9"/><rect x="20" y="14" width="24" height="36" rx="3" fill="#fff"/><g fill="#7248B9"><circle cx="26" cy="25" r="1.8"/><circle cx="26" cy="32" r="1.8"/><circle cx="26" cy="39" r="1.8"/></g><g stroke="#7248B9" stroke-width="2" stroke-linecap="round"><line x1="31" y1="25" x2="38" y2="25"/><line x1="31" y1="32" x2="38" y2="32"/><line x1="31" y1="39" x2="38" y2="39"/></g></svg>' },
+  };
+
+  ACTS = [
+    { id: 'A1', ruta: 'explorador', dimension: 'lenguaje', titulo: 'Prompt Battle', emoji: '⚔️', tiempoEstimado: '50–60 min', plataformas: ['claude','chatgpt'], detonante: 'La IA no lee tu mente. Lee exactamente lo que le escribes. Hoy vas a descubrir eso con algo que tú necesitas, no con un ejemplo inventado.', pasos: ['Elige una situación real (explicar un tema que no entiendes, escribir un mensaje difícil, desarrollar una idea, prepararte para un examen).','Ronda 1: escribe el prompt espontáneo, tal como lo pensarías. Guarda la respuesta.','Ronda 2: agrega contexto (quién eres, para qué lo necesitas, qué ya sabes, formato deseado). Compara con la Ronda 1.','Ronda 3: pide a la IA que critique su propia respuesta y la mejore. Esta es tu versión final.','Reflexiona (este es tu mini-producto): ¿qué cambió entre el Prompt 1 y el 3?, ¿qué tuviste que explicarle a la IA?, ¿lo seguirás usando?'], miniProducto: 'Documento con los 3 prompts, sus respuestas y la reflexión.', checklist: ['Hice las 3 rondas con la misma situación real.','El Prompt 3 es notablemente diferente al Prompt 1.','Respondí la reflexión con honestidad.','El resultado me sirve de verdad.'], planB: 'Sin internet: escribe los 3 prompts a mano e imagina la respuesta esperada de cada uno. Pruébalos después cuando tengas conexión y compara con lo que imaginaste.' },
+    { id: 'B1', ruta: 'explorador', dimension: 'decisiones', titulo: 'Tres IAs, una pregunta', emoji: '🔀', tiempoEstimado: '55–65 min', plataformas: ['chatgpt','gemini','perplexity'], detonante: 'Distintas IAs fueron entrenadas distinto. Hoy vas a comparar tres en la misma pregunta y decidir tú cuál tiene más razón.', pasos: ['Elige una pregunta que te importe, con respuesta no obvia.','Pregunta exactamente lo mismo a las tres IAs. Guarda las tres respuestas.','Llena una tabla comparativa con 5 criterios: ¿cita fuentes?, ¿da postura o es neutral?, ¿algo parece incorrecto?, ¿qué enfoque usa?, ¿cuánto confiarías en ella (1-5)?','Construye tu propia respuesta combinando lo mejor de las tres, con tus palabras (mínimo 5 líneas, no copiada).','Completa: "Después de comparar las tres IAs, ahora uso la IA así: ___".'], miniProducto: 'Tabla comparativa + respuesta propia sintetizada + frase de conclusión.', checklist: ['Usé la misma pregunta en las tres IAs.','Llené toda la tabla con observaciones propias.','Mi respuesta es mía, no copiada.','Puedo explicar en qué difirieron las tres.'], planB: 'Sin internet: compara la misma pregunta en 3 fuentes offline (libros, apuntes, personas) usando la misma tabla comparativa.' },
+    { id: 'C1', ruta: 'explorador', dimension: 'creacion', titulo: 'Una canción sobre mi mundo', emoji: '🎵', tiempoEstimado: '45–55 min', plataformas: ['suno','canva','firefly'], detonante: 'La IA puede generar una canción en 10 segundos. Pero no sabe qué significa algo para ti. Hoy vas a dirigirla para que hable de tu mundo.', pasos: ['Elige un tema concreto y personal (tu barrio, una emoción de este año, un lugar, una persona).','Genera 3 versiones en Suno cambiando el estilo musical (ej: trap, cumbia, folk). Suno free no permite descarga — guarda las URLs.','Elige la mejor versión y genera una imagen que la acompañe en Canva AI o Firefly.','Responde: ¿qué capturó la IA que te sorprendió?, ¿qué no pudo capturar?, ¿qué cambiarías?'], miniProducto: 'URL de la canción + imagen descargada + reflexión de 3 preguntas.', checklist: ['Elegí un tema concreto y personal.','Generé al menos 3 versiones con estilos distintos.','La imagen conecta con la canción.','Respondí la reflexión con honestidad.'], planB: 'Sin internet: escribe la letra que le hubieras pedido a Suno y describe la imagen imaginada. Prodúcelas después cuando tengas conexión.' },
+    { id: 'D1', ruta: 'explorador', dimension: 'trabajo', titulo: 'El podcast que no grabé', emoji: '🎙️', tiempoEstimado: '55–70 min', plataformas: ['notebooklm'], detonante: 'Hay profesiones cambiando tan rápido por la IA que lo aprendido hace 2 años ya no aplica. Hoy investigas una que te interesa — pero generando tu propio podcast.', pasos: ['Elige una profesión que te llame la atención.','Busca 2–3 fuentes (artículo, video de YouTube, PDF) sobre cómo la IA está cambiando esa profesión.','Crea un notebook en NotebookLM, sube las fuentes y genera el Audio Overview.','Escucha y anota: 2 cosas que destacó, 1 que omitió y 1 dato sorprendente.','Usa el chat del notebook para preguntar algo específico sobre la profesión.','Responde: ¿qué pensabas antes?, ¿cambió algo?, ¿seguirías considerándola para tu futuro?'], miniProducto: 'Notebook guardado + resumen de 4 puntos + reflexión de 3 preguntas.', checklist: ['Subí al menos 2 fuentes reales.','Generé y escuché el Audio Overview completo.','Tomé notas mientras escuchaba.','Respondí la reflexión con honestidad.'], planB: 'Sin internet: investiga la profesión con recursos offline y escribe el guión del podcast imaginado que generarías después.' },
+    { id: 'E1', ruta: 'explorador', dimension: 'sociedad', titulo: 'Mi algoritmo me delata', emoji: '📱', tiempoEstimado: '30–40 min', plataformas: ['gemini'], detonante: 'Hay alguien que te conoce mejor que tus amigos: sabe qué ves a las 11pm, qué música pones triste. No es una persona. Es un algoritmo.', pasos: ['Registra en 10 min lo que aparece en "Para ti" o recomendaciones de tus plataformas (mínimo 6 observaciones: plataforma, qué apareció, si lo buscaste o apareció solo).','Pega tus observaciones en Gemini (sin datos sensibles como tu dirección o contraseñas) con este prompt: "Estas son las recomendaciones que recibí: [pega]. Analiza qué patrón detectas, qué perfil inferiría un algoritmo, y qué tipo de anunciante estaría interesado."','Evalúa: ¿el análisis de Gemini fue acertado, exagerado o incómodo?','Completa: "Mi algoritmo cree que soy alguien que...", "Eso me parece [acertado/exagerado/preocupante] porque...", "Una decisión que cambiaría es...".'], miniProducto: 'Registro de observaciones + análisis de Gemini + reflexión de 3 frases.', checklist: ['Registré al menos 6 observaciones reales.','Usé Gemini con el prompt indicado.','Evalué si el análisis fue correcto.','Respondí la reflexión con honestidad.'], planB: 'Sin internet: haz el análisis de patrón manualmente (sin Gemini) sobre tus observaciones y compáralo después con lo que responda la IA.' },
+    { id: 'A2', ruta: 'creador', dimension: 'lenguaje', titulo: 'Mi asistente personal de estudio', emoji: '🗂️', tiempoEstimado: '60–75 min', plataformas: ['claude','googledocs'], detonante: 'Un buen prompt no se usa una vez — se guarda y se reutiliza. Hoy vas a construir tu kit personal de prompts para el resto del año escolar.', pasos: ['Identifica 3 tareas académicas que repites seguido (resumir textos largos, preparar un examen, entender un tema difícil, escribir un ensayo).','Para cada tarea diseña un prompt con estructura fija: contexto + instrucción + formato de respuesta esperado.','Prueba cada prompt con contenido real de tus clases actuales. Ajusta hasta que funcione bien.','Documenta la versión final de cada prompt con una nota de por qué cada parte importa.','Responde: ¿cuál de los 3 te va a ahorrar más tiempo? ¿Por qué?'], miniProducto: '3 plantillas de prompt documentadas + ejemplos reales de uso + respuesta de cierre. Este kit lo usarás de verdad el resto del año.', checklist: ['Diseñé 3 prompts con estructura clara (contexto + instrucción + formato).','Probé cada uno con contenido real de mis clases.','Ajusté al menos uno después de la primera prueba.','Puedo explicar por qué cada parte del prompt importa.'], planB: 'Sin internet: diseña las plantillas a mano pensando en qué necesitarías explicarle a alguien para que hiciera esa tarea exacta; pruébalas con IA después.' },
+    { id: 'B2', ruta: 'creador', dimension: 'decisiones', titulo: 'Defensora o amenaza: elige tu caso', emoji: '⚖️', tiempoEstimado: '65–80 min', plataformas: ['perplexity','claude'], detonante: 'No es ética abstracta. Son casos reales con personas reales afectadas. Hoy vas a elegir uno, entenderlo a fondo y decidir qué piensas tú.', pasos: ['Elige un caso real (o busca el tuyo): algoritmo de contratación que discriminó por género (Amazon, 2018), IA de salud que diagnosticó mejor que médicos (dermatología, Stanford), vigilancia con reconocimiento facial en ciudades, o IA que predijo reincidencia criminal (COMPAS, EE. UU.).','Investiga con Perplexity: qué pasó, quién se benefició, quién fue afectado y qué se hizo después.','Usa Claude para construir tu argumento: ¿debería haberse usado esta IA? ¿Bajo qué condiciones sí o no?','Escribe tu postura en 250–350 palabras con al menos 2 fuentes citadas.','Prepara 2 posibles contraargumentos y tu respuesta a cada uno.'], miniProducto: 'Ficha del caso (qué pasó, quién, impacto) + argumento propio con fuentes + 2 contraargumentos respondidos.', checklist: ['Investigué el caso con fuentes reales.','Mi argumento tiene postura clara y evidencia.','Cité al menos 2 fuentes.','Preparé y respondí 2 contraargumentos.'], planB: 'Sin internet: investiga el caso con recursos offline y construye el argumento sin IA — el ejercicio de pensamiento crítico funciona igual.' },
+    { id: 'C2', ruta: 'creador', dimension: 'creacion', titulo: 'Contenido que suena a mí', emoji: '🎬', tiempoEstimado: '75–90 min', plataformas: ['elevenlabs','capcut','claude'], detonante: 'La IA puede generar contenido genérico en segundos. Lo difícil — y lo que vale — es que se note que eres tú quien está detrás. Hoy produces algo que podrías publicar.', pasos: ['Elige un tema que te importe: una causa, una pasión, algo de tu comunidad o algo que quieras enseñar.','Escribe el guion con Claude: pídele que escriba en primera persona con tu tono, dándole contexto de quién eres y qué quieres transmitir. Edítalo hasta que suene como tú.','Genera la narración en ElevenLabs con la voz que más se acerque a tu estilo (free: ~10 min de audio/mes).','Monta el video en CapCut: narración + imágenes o video de fondo + texto en pantalla.','Escribe una “nota del autor” (150 palabras): qué decidiste tú y qué hizo la IA.'], miniProducto: 'Video final (mínimo 60 s) + nota del autor. Algo que puedes publicar en Instagram, TikTok o YouTube.', checklist: ['El guion fue editado por mí hasta sonar como yo.','Usé ElevenLabs para la narración.','Monté el video completo en CapCut.','Escribí la nota del autor con honestidad.'], planB: 'Sin internet: escribe el guion completo y graba la narración con tu propia voz en el teléfono; monta el video cuando haya conexión.' },
+    { id: 'D2', ruta: 'creador', dimension: 'trabajo', titulo: 'Rediseña tu semana', emoji: '🗓️', tiempoEstimado: '60–75 min + 3 días', plataformas: ['gemini','googledocs'], detonante: 'La IA no es solo para tareas grandes. Las ganancias de tiempo más reales vienen de automatizar las cosas pequeñas y repetitivas que haces todos los días.', pasos: ['Durante 3 días registra las tareas que te consumen más tiempo o que sientes que podrías hacer más rápido (copiar apuntes, buscar información, organizar pendientes, redactar mensajes similares).','Elige 2 de esas tareas y diseña un flujo paso a paso donde la IA aparece en al menos 2 momentos del proceso.','Implementa el flujo usando Gemini integrado con Google Docs / Drive / Gmail.','Mide: ¿cuánto tardabas antes? ¿Cuánto tardas ahora? (aunque sea estimado).','Documenta qué mejoró y qué no pudo hacer la IA.'], miniProducto: 'Registro de 3 días + diagrama del flujo + comparación de tiempo antes/después + reflexión. Un flujo que puedes seguir usando.', checklist: ['Registré mis tareas reales durante al menos 3 días.','Diseñé un flujo con IA en mínimo 2 momentos.','Lo implementé y medí el tiempo.','Documenté qué mejoró y qué limitó la IA.'], planB: 'Sin internet: diseña el flujo en papel identificando en qué pasos entraría la IA; impleméntalo después con conexión.' },
+    { id: 'E2', ruta: 'creador', dimension: 'sociedad', titulo: 'Fábrica de desinformación (para entenderla)', emoji: '📰', tiempoEstimado: '65–80 min', plataformas: ['chatgpt','canva','elevenlabs'], detonante: 'La mejor forma de aprender a detectar una trampa es aprender a construirla. Hoy vas a hacer exactamente eso — con un propósito claro: entender para defenderte.', pasos: ['Inventa un evento falso que suene plausible (no uses personas reales ni eventos sensibles).','Crea la noticia falsa: texto con ChatGPT, imagen con Canva AI y un clip de audio con una “cita de experto” falsa en ElevenLabs.','Revisa que sea creíble: ¿alguien podría creerla? ¿Por qué sí o por qué no?','Escribe un kit de 5 señales concretas para detectar que esa noticia es falsa, basado exactamente en lo que usaste para crearla.','Reflexión obligatoria: “Hacer esto me hizo pensar en…”.'], miniProducto: 'Noticia sintética completa (texto + imagen + audio) + kit de detección de 5 señales + reflexión ética. El kit puedes compartirlo.', checklist: ['La noticia usa al menos 3 formatos (texto, imagen, audio).','El kit tiene 5 señales concretas basadas en el proceso de creación.','El evento es inventado y no usa personas reales.','Escribí la reflexión ética con honestidad.'], planB: 'Sin internet: crea la noticia solo con texto escrito a mano y describe la imagen y el audio que hubieras generado; construye el kit igualmente.' },
+    { id: 'A3', ruta: 'innovador', dimension: 'lenguaje', titulo: 'Tutorial para alguien que quiero', emoji: '🧑‍🏫', tiempoEstimado: '90–120 min', plataformas: ['claude','elevenlabs','capcut'], detonante: 'Saber usar IA es valioso. Saber enseñarla es poderoso. Hoy vas a diseñar algo para alguien real — y vas a aprender más enseñando que estudiando.', pasos: ['Identifica a alguien real (familiar, vecino, docente, compañero de otro grado) que podría beneficiarse de usar IA pero no sabe cómo.','Define para qué le serviría la IA a esa persona específica (3 casos de uso concretos de su vida diaria).','Diseña el tutorial con Claude: pídele que escriba en lenguaje simple para esa persona, con ejemplos de su contexto específico.','Graba el tutorial en video con CapCut o usa ElevenLabs para una versión de audio.','Pruébalo con esa persona. Documenta qué entendió, qué no, y qué cambiaste en la versión final.'], miniProducto: 'Tutorial en formato libre (video, audio o PDF) + registro de prueba con usuario real + versión iterada con cambios documentados.', checklist: ['El tutorial está diseñado para una persona real y específica.','Incluye al menos 3 casos de uso concretos de su vida.','Lo probé con esa persona y documenté su reacción.','Hice al menos un cambio basado en la prueba.'], planB: 'Sin internet: diseña el tutorial completo en papel o documento offline; grábalo o prodúcelo cuando haya conexión.' },
+    { id: 'B3', ruta: 'innovador', dimension: 'decisiones', titulo: 'Código de IA para mi cole', emoji: '📜', tiempoEstimado: '90–120 min', plataformas: ['perplexity','claude'], detonante: 'Tu colegio probablemente no tiene reglas claras sobre IA todavía. Alguien tiene que proponer las primeras. ¿Por qué no tú?', pasos: ['Investiga con Perplexity cómo 3 colegios o universidades del mundo están regulando el uso de IA (hay casos reales en EE. UU., Europa y América Latina).','Identifica qué tienen en común y qué vacíos dejan esas políticas.','Diseña el “Código de IA” de tu colegio con Claude: qué se permite, qué no, en qué contextos y quién es responsable. Cada regla debe tener un argumento.','El código debe ser específico y aplicable desde el lunes siguiente — sin frases vacías.','Prepara una presentación de 5 min como si fuera para aprobación real ante directivos.'], miniProducto: 'Documento de política (1–2 páginas) + presentación lista para defender. Algo que podrías entregar realmente a tu colegio.', checklist: ['Investigué al menos 3 casos reales con fuentes.','Cada regla del código tiene un argumento concreto.','El código es aplicable (no frases genéricas).','Tengo lista la presentación de 5 min.'], planB: 'Sin internet: investiga casos con recursos offline; redacta el código sin IA y compáralo después con lo que sugeriría Claude.' },
+    { id: 'C3', ruta: 'innovador', dimension: 'creacion', titulo: 'Campaña que mueve algo', emoji: '📣', tiempoEstimado: '2–3 sesiones', plataformas: ['claude','elevenlabs','canva','capcut'], detonante: 'Una campaña no es un trabajo escolar. Es un mensaje dirigido a personas reales con el objetivo de que hagan o sientan algo. Hoy produces una de verdad.', pasos: ['Elige un problema o causa que te importe en tu comunidad, colegio o ciudad.','Define: ¿a quién va dirigida?, ¿qué quieres que hagan o sientan?, ¿en qué plataformas la lanzarás?','Escribe el brief creativo con Claude: mensaje central, tono, formatos y llamado a la acción.','Produce las 3 piezas: visual con Canva AI, narración o spot de audio con ElevenLabs y video corto con CapCut.','Lanza la campaña aunque sea a pequeña escala (historia de Instagram, grupo de WhatsApp, muro del colegio) y documenta el alcance o reacción.'], miniProducto: 'Brief creativo + 3 piezas finales en distintos formatos + registro de lanzamiento con evidencia (capturas, métricas, reacciones). Una campaña real con audiencia real.', checklist: ['El brief define audiencia, mensaje y plataforma.','Produje exactamente 3 piezas en formatos distintos.','Lancé la campaña y tengo evidencia de ello.','Documenté qué funcionó y qué cambiaría.'], planB: 'Sin internet: diseña el brief y el guion de todas las piezas offline; prodúcelas cuando haya conexión.' },
+    { id: 'D3', ruta: 'innovador', dimension: 'trabajo', titulo: 'Automatiza algo que importa', emoji: '⚙️', tiempoEstimado: '90–120 min', plataformas: ['make','googleforms'], detonante: 'Una automatización no es un demo que se cierra. Es un sistema que trabaja por ti mientras haces otra cosa. Hoy construyes uno real.', pasos: ['Identifica una tarea repetitiva y aburrida con impacto real: recordatorios de tareas del grupo, confirmación de asistencia a un evento, recolección de respuestas de formularios con notificación automática, u organización de información que llega por distintos canales.','Diseña el flujo en papel primero: qué dispara la automatización, qué pasos tiene y qué produce al final.','Implementa en Make.com (free: 1.000 operaciones/mes, multi-step, webhooks). Ejemplo accesible: Google Forms → Google Sheets → email de confirmación automático a quien respondió.','Prueba la automatización con datos reales. Documenta que funciona.','Calcula: ¿cuánto tiempo ahorraría en un mes si se activa regularmente?'], miniProducto: 'Captura del escenario en Make.com funcionando + descripción del flujo + prueba documentada + cálculo de tiempo ahorrado. Una automatización que sigue activa después de la clase.', checklist: ['Mi automatización resuelve un problema real.','Está implementada en Make.com y probada con datos reales.','Documenté el flujo completo.','Calculé el impacto en tiempo.'], planB: 'Sin internet: diseña el flujo completo en papel con todos los pasos y conexiones; impleméntalo cuando haya conexión.' },
+    { id: 'E3', ruta: 'innovador', dimension: 'sociedad', titulo: 'Carta desde el 2035', emoji: '✉️', tiempoEstimado: '80–100 min', plataformas: ['notebooklm','elevenlabs','canva'], detonante: 'El futuro no está decidido. Lo construyen las decisiones que tomamos hoy. Hoy vas a escribir — y grabar — una carta desde el 2035 explicando qué decidiste tú.', pasos: ['Elige un área que te importe: educación, salud, trabajo, arte, medio ambiente o justicia.','Sube 2–3 fuentes sobre tendencias reales de IA en esa área a NotebookLM. Genera el Audio Overview y escúchalo.','Usa el chat del notebook para preguntar: “¿Cuáles son los mayores riesgos de la IA en esta área para 2035?” y “¿Cuáles son los mayores potenciales?”.','Construye dos escenarios (1 párrafo c/u, con base en las fuentes): uno donde la IA fue bien usada y uno donde no.','Escribe la carta desde tu yo del 2035 (300–400 palabras): qué decisiones tomaste hoy para que el buen escenario fuera posible.','Graba la carta: narración con ElevenLabs + imagen de futuro generada con Canva AI.'], miniProducto: 'Dos escenarios documentados con base en fuentes + carta narrada en audio (2–3 min) + imagen de futuro. Una pieza personal sobre tu propio futuro.', checklist: ['Mis dos escenarios están basados en fuentes reales.','La carta es personal y específica sobre mis decisiones.','Grabé el audio con ElevenLabs.','Generé la imagen de futuro con IA.'], planB: 'Sin internet: construye los escenarios y escribe la carta con recursos offline; grábala después con conexión.' },
+  ];
+
+  PASO_IMGS = {
+    A1: { 1: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" font-family="Nunito, system-ui, sans-serif"><rect x="1" y="1" width="678" height="328" rx="22" fill="#ffffff" stroke="#e9e6f2" stroke-width="2"/><circle cx="30" cy="34" r="5" fill="#ff5f57"/><circle cx="48" cy="34" r="5" fill="#febc2e"/><circle cx="66" cy="34" r="5" fill="#28c840"/><text x="92" y="39" font-size="15" font-weight="700" fill="#6b667e">Nuevo chat · Ronda 1</text><line x1="0" y1="58" x2="680" y2="58" stroke="#f0edf7" stroke-width="2"/><rect x="24" y="80" width="300" height="42" rx="14" fill="#f3f0fb"/><text x="42" y="106" font-size="15" fill="#6b667e">¿Sobre qué quieres preguntar?</text><rect x="196" y="140" width="460" height="74" rx="16" fill="#7c3aed"/><text x="220" y="169" font-size="16" font-weight="700" fill="#ffffff">ayúdame con mi tarea de biología</text><text x="220" y="193" font-size="16" font-weight="700" fill="#ffffff">para mañana</text><text x="424" y="234" font-size="12" font-weight="700" fill="#a99fe0">Prompt espontáneo · tal como lo pensarías</text><rect x="24" y="262" width="632" height="48" rx="24" fill="#f6f4fb" stroke="#e9e6f2" stroke-width="2"/><text x="46" y="291" font-size="15" fill="#a49fb5">Escribe tu prompt…</text><circle cx="632" cy="286" r="18" fill="#0d9488"/><path d="M625 286h13m0 0-5-5m5 5-5 5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`, 3: 'src/assets/images/chat-mejora.svg' },
+    B1: { 1: 'src/assets/images/respuesta-ia.svg', 2: 'src/assets/images/tabla-comparativa.svg' },
+    C1: { 1: 'src/assets/images/suno-crear.svg', 2: 'src/assets/images/imagen-generada.svg' },
+    D1: { 2: 'src/assets/images/notebooklm-audio.svg', 3: 'src/assets/images/notas-podcast.svg' },
+    E1: { 0: 'src/assets/images/para-ti-feed.svg', 1: 'src/assets/images/gemini-analisis.svg' },
+  };
+
+  EJEMPLOS = {
+    A1: { titulo: 'Prompt de ejemplo (Ronda 2, con contexto)', texto: 'Eres un tutor de biología. Soy estudiante de 10° y no entiendo la fotosíntesis. Explícamela con una analogía de la vida diaria, en 5 pasos cortos, y al final hazme una pregunta para comprobar si entendí.' },
+    B1: { titulo: 'Pregunta de ejemplo (la misma para las 3 IAs)', texto: '¿Conviene más estudiar de noche o de día para un examen importante? Dame una postura clara, con evidencia, y una recomendación práctica para un estudiante de colegio.' },
+    C1: { titulo: 'Prompt de ejemplo para Suno', texto: 'Una cumbia alegre sobre mi barrio, con acordeón y coros. Que hable de las tardes jugando en la calle y el olor del almuerzo. Tono nostálgico pero feliz.' },
+    D1: { titulo: 'Pregunta de ejemplo (chat del notebook)', texto: 'Según mis fuentes, ¿qué habilidades tendré que aprender para esta profesión que hace 5 años no eran necesarias por la IA? Resúmelo en 3 puntos.' },
+    E1: { titulo: 'Prompt de ejemplo para Gemini', texto: 'Estas son las recomendaciones que recibí esta semana: [pega tus 6 observaciones]. Analiza qué patrón detectas, qué perfil inferiría un algoritmo sobre mí y qué tipo de anunciante estaría interesado en llegarme.' },
+    A2: { titulo: 'Estructura de prompt reutilizable', texto: 'Contexto: soy estudiante de 10° y estudio [materia]. Instrucción: resume este texto en 5 ideas clave y 3 posibles preguntas de examen. Formato: lista con viñetas, en lenguaje simple.' },
+    B2: { titulo: 'Pide a Claude que arme tu argumento', texto: 'Voy a defender una postura sobre el caso [nombre]. Estos son los hechos: [pega]. Ayúdame a estructurar un argumento con tesis, 2 evidencias y una objeción anticipada.' },
+    C2: { titulo: 'Guion en primera persona (con Claude)', texto: 'Escribe un guion de 60 segundos en primera persona, con mi tono cercano y directo. Soy [tú] y quiero hablar de [tema] para [audiencia]. Que suene humano, no publicitario.' },
+    D2: { titulo: 'Diseña tu flujo con Gemini', texto: 'Estas son 2 tareas que repito cada semana: [tarea 1], [tarea 2]. Propón un flujo paso a paso donde la IA me ayude en al menos 2 momentos y estima el tiempo que ahorraría.' },
+    E2: { titulo: 'Kit de detección (a partir de tu propia trampa)', texto: 'Acabo de crear una noticia falsa usando IA (texto, imagen y audio). Con base en cómo la hice, dame 5 señales concretas para detectar contenido sintético como este.' },
+    A3: { titulo: 'Tutorial a la medida de esa persona', texto: 'Voy a enseñarle a usar IA a [persona: p. ej. mi abuela, 68 años]. Explícale en lenguaje muy simple, con ejemplos de su vida diaria, cómo usar [herramienta] en 3 pasos.' },
+    B3: { titulo: 'Redacta el Código de IA de tu colegio', texto: 'Con base en estas políticas reales [pega hallazgos], propón un código de uso de IA para mi colegio: qué se permite, qué no, en qué contextos y quién es responsable. Un argumento por regla.' },
+    C3: { titulo: 'Brief creativo de la campaña', texto: 'Quiero una campaña sobre [causa]. Audiencia: [quién]. Objetivo: que [hagan/sientan] algo. Dame mensaje central, tono, 3 formatos y un llamado a la acción claro.' },
+    D3: { titulo: 'Diseña la automatización antes de construirla', texto: 'Quiero automatizar [tarea repetitiva]. Ayúdame a definir: qué la dispara, qué pasos intermedios tiene y qué produce al final, para armarla en Make.com.' },
+    E3: { titulo: 'Preguntas al notebook (futuro 2035)', texto: '¿Cuáles son los mayores riesgos de la IA en [área] para 2035? ¿Y los mayores potenciales? Responde solo con base en mis fuentes y cita de cuál sale cada idea.' },
+  };
+
+  OBJETIVOS = {
+    A1: 'Iterar un prompt sobre algo real hasta lograr un resultado útil.',
+    B1: 'Comparar cómo distintas IAs responden la misma pregunta y construir una respuesta propia informada.',
+    C1: 'Usar IA generativa de audio e imagen sobre algo personal y articular qué capturó la IA y qué no.',
+    D1: 'Convertir contenido sobre una profesión de interés en un podcast generado por IA y re-evaluar tu percepción de esa profesión.',
+    E1: 'Analizar el perfil que los algoritmos han construido de ti y reflexionar sobre su uso.',
+    A2: 'Diseñar un sistema propio de prompts para tareas académicas recurrentes y probarlo con contenido real del colegio.',
+    B2: 'Investigar un caso real donde una IA causó un impacto significativo y construir una postura argumentada con evidencia.',
+    C2: 'Producir una pieza audiovisual con IA que tenga identidad propia reconocible — voz, estética y punto de vista.',
+    D2: 'Mapear tareas repetitivas de la semana e implementar un flujo de trabajo con IA que ahorre tiempo real y medible.',
+    E2: 'Crear contenido sintético creíble para comprender cómo se produce desinformación con IA y construir un kit de detección.',
+    A3: 'Diseñar y producir un tutorial de uso de IA para alguien real del entorno, probarlo con esa persona e iterar.',
+    B3: 'Investigar cómo instituciones reales regulan la IA y proponer un código concreto, aplicable y debatible para tu colegio.',
+    C3: 'Liderar una campaña de comunicación con IA sobre una causa real, con 3 piezas en formatos distintos y evidencia de lanzamiento.',
+    D3: 'Diseñar e implementar una automatización real con Make.com que resuelva un problema concreto y siga funcionando después de la clase.',
+    E3: 'Construir dos escenarios sobre el futuro de la IA en un área que te importa, tomar postura y convertirla en un mensaje audiovisual.',
+  };
+
+  logosDe(keys) {
+    return keys.map(k => {
+      const p = this.PLATS[k];
+      return { nombre: p.nombre, url: p.url, logo: 'data:image/svg+xml,' + encodeURIComponent(p.svg) };
+    });
+  }
+
+  actsDeRuta(ruta) { return this.ACTS.filter(a => a.ruta === ruta); }
+  progOf(act) { return this.state.prog[act.id] || { pasos: act.pasos.map(() => false), reflexion: '', checklist: act.checklist.map(() => false) }; }
+  completa(act) { const p = this.state.prog[act.id]; return !!p && p.checklist.length > 0 && p.checklist.every(Boolean); }
+
+  mutar(act, fn) {
+    this.setState(s => {
+      const actual = s.prog[act.id] || { pasos: act.pasos.map(() => false), reflexion: '', checklist: act.checklist.map(() => false) };
+      return { prog: Object.assign({}, s.prog, { [act.id]: fn(Object.assign({}, actual)) }) };
+    });
+  }
+
+  renderVals() {
+    const s = this.state;
+    const rutaObj = this.RUTAS.find(r => r.id === s.ruta);
+    const lista = this.actsDeRuta(s.ruta);
+    const activa = s.activaId ? this.ACTS.find(a => a.id === s.activaId) : null;
+
+    const pill = (r, sel) => {
+      const base = { display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 16px', borderRadius: '999px', fontSize: '15px', fontWeight: 700, fontFamily: 'inherit', border: '2px solid #e9e6f2', background: '#fff', color: '#1e1b2e', cursor: 'pointer' };
+      if (sel) return Object.assign(base, { background: '#7c3aed', borderColor: '#7c3aed', color: '#fff' });
+      if (!r.disponible) return Object.assign(base, { opacity: 0.72, cursor: 'not-allowed', borderStyle: 'dashed', background: '#f3f0fb', color: '#6b667e' });
+      return base;
+    };
+
+    const rutasVM = this.RUTAS.map(r => ({
+      nombre: r.nombre, emoji: r.emoji, badge: !r.disponible, deshabilitada: !r.disponible,
+      titulo: r.disponible ? r.descripcion : 'Próximamente',
+      style: pill(r, r.id === s.ruta),
+      onClick: () => { if (r.disponible) this.setState({ ruta: r.id }); },
+    }));
+
+    const completadas = lista.filter(a => this.completa(a)).length;
+    const pct = lista.length ? Math.round(completadas / lista.length * 100) : 0;
+
+    const tarjetasVM = lista.map(a => {
+      const dim = this.DIM[a.dimension];
+      const done = this.completa(a);
+      return {
+        emoji: a.emoji, titulo: a.titulo, dimLabel: dim.label, tiempo: a.tiempoEstimado,
+        completa: done, logos: this.logosDe(a.plataformas),
+        dimStyle: { fontSize: '12px', fontWeight: 800, letterSpacing: '0.02em', textTransform: 'uppercase', color: dim.color },
+        style: {
+          display: 'flex', flexDirection: 'column', gap: '8px', textAlign: 'left', padding: '18px',
+          border: '1px solid #e9e6f2', borderLeft: '5px solid ' + dim.color, borderRadius: '16px',
+          background: done ? 'linear-gradient(180deg,#f2fbf6,#ffffff)' : '#fff',
+          boxShadow: '0 6px 24px rgba(59,30,110,0.08)', cursor: 'pointer', fontFamily: 'inherit',
+        },
+        onClick: () => this.setState({ activaId: a.id, planAbierto: false }),
+      };
+    });
+
+    const vals = {
+      inicioActiva: !activa,
+      vistaActiva: !!activa,
+      rutasVM,
+      hayActividades: !activa && lista.length > 0,
+      noHayActividades: !activa && lista.length === 0,
+      rutaNombre: rutaObj.nombre,
+      rutaEmoji: rutaObj.emoji,
+      progresoTexto: completadas + '/' + lista.length + ' completadas',
+      progresoRellenoStyle: { height: '100%', borderRadius: '999px', width: pct + '%', background: 'linear-gradient(90deg,#7c3aed,#0d9488)', transition: 'width .4s ease' },
+      tarjetasVM,
+      irAExplorador: () => this.setState({ ruta: 'explorador' }),
+    };
+
+    if (activa) {
+      const dim = this.DIM[activa.dimension];
+      const p = this.progOf(activa);
+      vals.actEmoji = activa.emoji;
+      vals.actTitulo = activa.titulo;
+      vals.actDimLabel = dim.label;
+      vals.actDimStyle = { fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.02em', color: dim.color };
+      vals.actCompleta = this.completa(activa);
+      vals.actTiempo = activa.tiempoEstimado;
+      vals.plataformasVM = this.logosDe(activa.plataformas);
+      vals.actObjetivo = this.OBJETIVOS[activa.id] || '';
+      vals.actDetonante = activa.detonante;
+      vals.actMiniProducto = activa.miniProducto;
+      vals.actPlanB = activa.planB;
+      const ej = this.EJEMPLOS[activa.id];
+      vals.ejemploTitulo = ej ? ej.titulo : '';
+      vals.ejemploTexto = ej ? ej.texto : '';
+      vals.detonanteStyle = { margin: '18px 0 24px', padding: '18px 20px', borderRadius: '16px', borderLeft: '5px solid ' + dim.color, background: 'linear-gradient(135deg,#f6f1ff,#eefcfb)', fontSize: '17px', fontWeight: 700, lineHeight: 1.45, display: 'flex', gap: '12px' };
+      const imgsAct = this.PASO_IMGS[activa.id] || {};
+      vals.pasosVM = activa.pasos.map((texto, i) => {
+        const on = !!p.pasos[i];
+        const raw = imgsAct[i];
+        return {
+          num: on ? '✓' : (i + 1), texto,
+          hasImg: !!raw,
+          img: raw ? (raw.charAt(0) === '<' ? 'data:image/svg+xml,' + encodeURIComponent(raw) : raw) : '',
+          onToggle: () => this.mutar(activa, pr => ({ ...pr, pasos: pr.pasos.map((v, j) => j === i ? !v : v) })),
+          style: { display: 'flex', alignItems: 'flex-start', gap: '12px', padding: '14px', border: '1px solid ' + (on ? '#cdeede' : '#e9e6f2'), borderRadius: '10px', background: on ? '#f2fbf6' : '#fff', cursor: 'pointer' },
+          numStyle: { flex: 'none', display: 'inline-grid', placeItems: 'center', width: '28px', height: '28px', borderRadius: '999px', background: on ? '#16a34a' : '#f3f0fb', color: on ? '#fff' : '#1e1b2e', fontWeight: 800, fontSize: '14px' },
+          textStyle: { fontSize: '15px', lineHeight: 1.45, paddingTop: '3px', color: on ? '#6b667e' : '#1e1b2e' },
+        };
+      });
+      vals.reflexionValor = p.reflexion;
+      vals.onReflexion = (e) => this.mutar(activa, pr => ({ ...pr, reflexion: e.target.value }));
+      vals.checklistVM = activa.checklist.map((texto, i) => {
+        const on = !!p.checklist[i];
+        return {
+          texto, mark: on ? '✓' : '',
+          onToggle: () => this.mutar(activa, pr => ({ ...pr, checklist: pr.checklist.map((v, j) => j === i ? !v : v) })),
+          style: { display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', border: '1px solid ' + (on ? '#7c3aed' : '#e9e6f2'), borderRadius: '10px', background: on ? '#f0edff' : '#fff', cursor: 'pointer' },
+          boxStyle: { flex: 'none', display: 'inline-grid', placeItems: 'center', width: '24px', height: '24px', borderRadius: '7px', border: '2px solid ' + (on ? '#7c3aed' : '#e9e6f2'), background: on ? '#7c3aed' : '#fff', color: '#fff', fontWeight: 900, fontSize: '14px' },
+        };
+      });
+      vals.planAbierto = s.planAbierto;
+      vals.planFlecha = s.planAbierto ? '▾' : '▸';
+      vals.onTogglePlanB = () => this.setState(st => ({ planAbierto: !st.planAbierto }));
+      vals.onVolver = () => this.setState({ activaId: null });
+    }
+
+    return vals;
+  }
+}
+</script>
+</body>
+</html>
